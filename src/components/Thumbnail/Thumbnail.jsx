@@ -42,7 +42,7 @@ function Thumbnail({
       <div
         className={`thumbnail-image-wrap${logo ? " thumbnail-image-wrap--logo" : ""}`}
       >
-        {link ? (
+        {primary ? (
           <a
             className="thumbnail-image-link"
             href={primary.href}
@@ -73,18 +73,23 @@ function Thumbnail({
         <h2 className="thumbnail-title">{title}</h2>
         <hr className="thumbnail-divider" />
         <p className="thumbnail-description">{description}</p>
-        {link && (
-          <a
-            className="thumbnail-link"
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {linkLabel || "Visit site"}
-            <span className="thumbnail-link-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
+        {linkList.length > 0 && (
+          <div className="thumbnail-links">
+            {linkList.map(({ href, label }) => (
+              <a
+                key={href}
+                className="thumbnail-link"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {label || "Visit site"}
+                <span className="thumbnail-link-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
         )}
       </div>
     </article>

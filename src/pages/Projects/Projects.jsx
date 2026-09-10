@@ -82,7 +82,12 @@ function Projects() {
             tag="Complete"
             tagColor="#76B041"
             reverse={true}
-            onClick="https://github.com/Halabalance/Tomagachi"
+            links={[
+              {
+                href: "https://github.com/Halabalance/Tomagachi",
+                label: "View on GitHub",
+              },
+            ]}
           />
         </div>
       </section>
