@@ -1,0 +1,57 @@
+.card-contain {
+    background: linear-gradient(145deg, #2a2d32, #24262b);
+    border-radius: 20px;
+    padding: 32px 24px;
+    max-width: 350px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.card-contain:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    margin: 10px auto 24px auto;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.card-contain:hover .image {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.title {
+    text-align: center;
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #f8f9fa;
+}
+
+.description {
+    margin: 0;
+    line-height: 1.6;
+    text-align: center;
+    color: #aeb5bc;
+    font-size: 1rem;
+}
+
+.hr{
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+    margin: 24px 0;
+}

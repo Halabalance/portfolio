@@ -1,0 +1,21 @@
+.projects-section{
+    padding: 100px 20px;
+    position: relative;
+}
+.page-subtitle{
+    text-align: center;
+}
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 56px auto 0;
+    justify-items: stretch;
+}
+.thumbnails-section{
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}

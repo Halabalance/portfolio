@@ -1,0 +1,217 @@
+.pb-shell {
+    --pb-accent: #5a00ff;
+    --pb-accent-soft: rgba(168, 85, 247, 0.55);
+    --pb-track-bg: rgba(255, 255, 255, 0.03);
+    --pb-track-border: rgba(255, 255, 255, 0.07);
+
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    padding: 28px 32px 26px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    transition:
+        transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+    font-family: "Radio Canada Big", sans-serif;
+}
+
+.pb-shell::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(168, 85, 247, 0) 0%,
+        rgba(168, 85, 247, 0.35) 35%,
+        rgba(90, 0, 255, 0) 70%
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.pb-shell:hover {
+    transform: translateY(-4px);
+    border-color: rgba(90, 0, 255, 0.4);
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow:
+        0 18px 44px rgba(90, 0, 255, 0.18),
+        inset 0 0 22px rgba(90, 0, 255, 0.05);
+}
+
+.pb-shell:hover::before {
+    opacity: 1;
+}
+
+.pb-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.pb-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pb-tick {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--pb-accent);
+    box-shadow:
+        0 0 12px var(--pb-accent),
+        0 0 22px rgba(168, 85, 247, 0.55);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.pb-label {
+    font-family: "Archivo Black", sans-serif;
+    color: var(--text-primary, #f1e9db);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pb-readout {
+    font-family: "Archivo Black", sans-serif;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    color: var(--text-primary, #f1e9db);
+    text-shadow: 0px 4px 20px rgba(241, 233, 219, 0.12);
+    background: linear-gradient(135deg, #f1e9db 0%, #d0c8b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.pb-number {
+    font-size: 2.4rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+
+.pb-percent {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    opacity: 0.75;
+    margin-left: 4px;
+}
+
+.pb-track {
+    position: relative;
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--pb-track-bg);
+    border: 1px solid var(--pb-track-border);
+    overflow: hidden;
+    box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.pb-track-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pb-milestone {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 1px;
+    height: 6px;
+    background: rgba(241, 233, 219, 0.18);
+    border-radius: 1px;
+}
+
+.pb-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--pb-accent);
+    overflow: hidden;
+}
+
+.pb-caption {
+    margin: 16px 0 0;
+    color: #8a8a8a;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+.pb-shell.is-animated .pb-label {
+    animation: pb-label-shift 0.9s ease forwards;
+}
+
+@keyframes pb-label-shift {
+    0% {
+        letter-spacing: 6px;
+        opacity: 0.6;
+    }
+    100% {
+        letter-spacing: 3px;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 560px) {
+    .pb-shell {
+        padding: 22px 22px 20px;
+        border-radius: 18px;
+    }
+    .pb-label {
+        font-size: 0.82rem;
+        letter-spacing: 2px;
+    }
+    .pb-number {
+        font-size: 2rem;
+    }
+    .pb-track {
+        height: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pb-shell,
+    .pb-shell::before {
+        transition: none !important;
+        animation: none !important;
+    }
+}

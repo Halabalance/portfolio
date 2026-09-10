@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#16181c"></rect>
+  <g transform="translate(146,110) scale(0.73)">
+  <polygon points="130,150 170,150 250,394 50,394" fill="#c0362b"></polygon>
+  <g fill="#16181c">
+    <rect x="99" y="252" width="102" height="138" rx="10"></rect>
+  </g>
+  <circle cx="150" cy="300" r="28" fill="#c0362b"></circle>
+  <circle cx="150" cy="300" r="13" fill="#16181c"></circle>
+  <g fill="#c0362b">
+    <circle cx="111" cy="274" r="3.6"></circle><circle cx="111" cy="296" r="3.6"></circle><circle cx="111" cy="318" r="3.6"></circle><circle cx="111" cy="340" r="3.6"></circle>
+    <circle cx="189" cy="274" r="3.6"></circle><circle cx="189" cy="296" r="3.6"></circle><circle cx="189" cy="318" r="3.6"></circle><circle cx="189" cy="340" r="3.6"></circle>
+    <rect x="124" y="366" width="52" height="9" rx="3"></rect>
+  </g>
+  <path d="M28,110 Q150,-8 272,110 Q150,228 28,110 Z" fill="#efe9df"></path>
+  <circle cx="150" cy="110" r="48" fill="#c0362b"></circle>
+  <circle cx="150" cy="110" r="23" fill="#16181c"></circle></g>
+</svg>

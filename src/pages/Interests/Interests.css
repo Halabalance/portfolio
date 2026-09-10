@@ -1,0 +1,289 @@
+.interests-section {
+    padding: 100px 20px;
+    position: relative;
+}
+
+/* ---------- Interests ---------- */
+.interests-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.interest-card {
+    --accent: #a855f7;
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 22px;
+    padding: 32px 28px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.interest-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 80% at 50% -10%,
+            color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.interest-card:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35),
+        0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.interest-card:hover::before {
+    opacity: 1;
+}
+
+.interest-icon {
+    position: relative;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--accent) 75%, transparent);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.interest-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+
+
+.interest-tag {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-family: "Radio Canada Big", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 78%, white);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.interest-title {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+    line-height: 1.15;
+    color: #f8f9fa;
+}
+
+.interest-desc {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #aeb5bc;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    font-family: "Radio Canada Big", sans-serif;
+    font-weight: 500;
+}
+
+/* ---------- Testimonials ---------- */
+.testimonials-block {
+    max-width: 1200px;
+    margin: 180px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-eyebrow {
+    display: block;
+    text-align: center;
+    font-family: "Radio Canada Big", sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.8rem;
+    color: #b97cff;
+    margin-bottom: 14px;
+}
+
+.testimonials-title {
+    padding-bottom: 48px;
+}
+
+/* Wall of love: independent columns. A tall card pushes only the cards
+   below it in the same column, so long quotes never stretch other cards. */
+.testimonials-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.testimonials-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.testimonial-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.014));
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 22px 22px 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(168, 85, 247, 0.18);
+}
+
+.testimonial-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.testimonial-id {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.stars {
+    display: flex;
+    gap: 3px;
+}
+
+.stars svg {
+    width: 15px;
+    height: 15px;
+    fill: rgba(255, 255, 255, 0.18);
+}
+
+.stars svg.filled {
+    fill: #f5b301;
+}
+
+.testimonial-text {
+    margin: 0;
+    color: #dfe3e8;
+    font-family: "Radio Canada Big", sans-serif;
+    font-weight: 500;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(168, 85, 247, 0.35);
+    box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.5);
+}
+
+.avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Radio Canada Big", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #f3e8ff;
+    background: linear-gradient(135deg, #7c3aed, #7c3aed);
+}
+
+.author-name {
+    color: #f8f9fa;
+    font-family: "Radio Canada Big", sans-serif;
+    font-weight: 600;
+    font-size: 0.98rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .testimonials-wall {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .testimonials-wall {
+        grid-template-columns: 1fr;
+    }
+
+    .interests-section {
+        padding: 70px 16px;
+    }
+
+    .testimonials-block {
+        margin-top: 120px;
+    }
+
+    .interests-section .page-title {
+        font-size: 3em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .interest-card,
+    .interest-icon,
+    .testimonial-card {
+        transition: none;
+    }
+
+    .interest-card:hover,
+    .testimonial-card:hover {
+        transform: none;
+    }
+
+    .interest-card:hover .interest-icon {
+        transform: none;
+    }
+}
